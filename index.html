@@ -18,15 +18,38 @@
     color: white;
   }
 
+
+  /* Glitch overlay */
+  .glitch {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: black;
+    pointer-events: none;
+    mix-blend-mode: difference;
+    animation: glitchAnimation 0.5s infinite;
+    z-index: 9999;
+  }
+
+  @keyframes glitchAnimation {
+    0% { clip: rect(10px, 9999px, 50px, 0); transform: translate(-5px, -5px);}
+    20% { clip: rect(80px, 9999px, 100px, 0); transform: translate(5px, 5px);}
+    40% { clip: rect(30px, 9999px, 60px, 0); transform: translate(-5px, 5px);}
+    60% { clip: rect(60px, 9999px, 90px, 0); transform: translate(5px, -5px);}
+    80% { clip: rect(0px, 9999px, 20px, 0); transform: translate(-5px, -5px);}
+    100% { clip: rect(10px, 9999px, 50px, 0); transform: translate(0, 0);}
+  }
+
+
   h1 {
     font-size: 4rem;
     text-align: center;
-    background: linear-gradient(90deg, #00f, #0ff, #ff0, #f0f);
+    background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00); /* red → orange → yellow */
     background-size: 400% 400%;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     animation: gradient 5s ease infinite;
-  }
+}
 
   @keyframes gradient {
     0% {background-position: 0% 50%;}
