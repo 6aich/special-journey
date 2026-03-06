@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Super Fun Website 🌟</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(120deg, #ff7e5f, #feb47b);
+    overflow: hidden;
+    color: white;
+  }
+
+  h1 {
+    font-size: 4rem;
+    text-align: center;
+    background: linear-gradient(90deg, #00f, #0ff, #ff0, #f0f);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient 5s ease infinite;
+  }
+
+  @keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+
+  .btn {
+    margin: 15px;
+    padding: 20px 40px;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 12px;
+    background: #fff;
+    color: #ff7e5f;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  }
+
+  .btn:hover {
+    transform: scale(1.2);
+    background: #feb47b;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  }
+
+  a {
+    color: yellow;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.2rem;
+  }
+  a:hover { color: red; }
+
+  .star {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle 3s infinite ease-in-out;
+  }
+  @keyframes twinkle {
+    0%,100%{opacity:0.2;}
+    50%{opacity:1;}
+  }
+</style>
+</head>
+<body>
+
+<h1>Ultimate Fun Website!</h1>
+
+<button class="btn" onclick="alert('You clicked the mega button! 🎉')">Mega Button</button>
+<a href="https://www.google.com" target="_blank" class="btn">Go to Google 🌐</a>
+<button class="btn" onclick="playMusic()">Play Epic Music 🎵</button>
+<button class="btn" onclick="fireworks()">Launch Fireworks 🎆</button>
+
+<audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<script>
+  // Floating stars
+  const stars = 100;
+  for(let i=0;i<stars;i++){
+    const star = document.createElement('div');
+    star.classList.add('star');
+    star.style.top = Math.random() * window.innerHeight + 'px';
+    star.style.left = Math.random() * window.innerWidth + 'px';
+    star.style.width = star.style.height = Math.random() * 3 + 2 + 'px';
+    star.style.animationDuration = Math.random() * 3 + 2 + 's';
+    document.body.appendChild(star);
+  }
+
+  // Music function
+  function playMusic() {
+    const audio = document.getElementById('music');
+    audio.play();
+  }
+
+  // Fireworks function
+  function fireworks() {
+    for(let i=0;i<50;i++){
+      const fire = document.createElement('div');
+      fire.style.position = 'absolute';
+      fire.style.width = fire.style.height = '10px';
+      fire.style.background = `hsl(${Math.random()*360},100%,50%)`;
+      fire.style.borderRadius = '50%';
+      fire.style.top = Math.random() * window.innerHeight + 'px';
+      fire.style.left = Math.random() * window.innerWidth + 'px';
+      document.body.appendChild(fire);
+      setTimeout(()=>fire.remove(), 1000);
+    }
+  }
+</script>
+
+</body>
+</html>
