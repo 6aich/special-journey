@@ -13,13 +13,22 @@ transition:0.5s;
 overflow:hidden;
 }
 
+
 h1 {
-font-size: 4rem;
-background: linear-gradient(90deg, red, orange, yellow, green, blue, indigo, violet, pink,);
-background-size: 400% 400%;
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-animation: rainbow 5s ease infinite;
+  font-size: 4rem;
+  text-align: center;
+  background: linear-gradient(90deg, red, orange, yellow, green, blue, indigo, violet, pink, gold, silver, bronze);
+  background-size: 400% 400%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: rainbow 5s ease infinite;
+}
+
+@keyframes rainbow {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
 }
 
 @keyframes rainbow {
