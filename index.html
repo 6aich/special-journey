@@ -1,151 +1,137 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ultimate Super Fun Website 🌟</title>
+<title>Ultimate Fun Website</title>
+
 <style>
-  body {
-    margin: 0;
-    font-family: 'Arial', sans-serif;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(120deg, #ff7e5f, #feb47b);
-    overflow: hidden;
-    color: white;
-  }
 
+body{
+font-family: Arial;
+text-align:center;
+background:white;
+transition:0.5s;
+}
 
-  /* Glitch overlay */
-  .glitch {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100vw; height: 100vh;
-    background: black;
-    pointer-events: none;
-    mix-blend-mode: difference;
-    animation: glitchAnimation 0.5s infinite;
-    z-index: 9999;
-  }
+h1{
+font-size:60px;
+}
 
-  @keyframes glitchAnimation {
-    0% { clip: rect(10px, 9999px, 50px, 0); transform: translate(-5px, -5px);}
-    20% { clip: rect(80px, 9999px, 100px, 0); transform: translate(5px, 5px);}
-    40% { clip: rect(30px, 9999px, 60px, 0); transform: translate(-5px, 5px);}
-    60% { clip: rect(60px, 9999px, 90px, 0); transform: translate(5px, -5px);}
-    80% { clip: rect(0px, 9999px, 20px, 0); transform: translate(-5px, -5px);}
-    100% { clip: rect(10px, 9999px, 50px, 0); transform: translate(0, 0);}
-  }
+button{
+font-size:30px;
+padding:20px 40px;
+margin:20px;
+cursor:pointer;
+}
 
+.hidden{
+display:none;
+}
 
-  h1 {
-    font-size: 4rem;
-    text-align: center;
-    background: linear-gradient(90deg, #00f, #0ff, #ff0, #f0f);
-    background-size: 400% 400%;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: gradient 5s ease infinite;
-  }
+.black{
+background:black;
+color:white;
+}
 
-  @keyframes gradient {
-    0% {background-position: 0% 50%;}
-    50% {background-position: 100% 50%;}
-    100% {background-position: 0% 50%;}
-  }
+#glitch{
+animation: glitch 0.3s infinite;
+}
 
-  .btn {
-    margin: 15px;
-    padding: 20px 40px;
-    font-size: 1.5rem;
-    border: none;
-    border-radius: 12px;
-    background: #fff;
-    color: #ff7e5f;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-  }
+@keyframes glitch{
+0%{transform:translate(2px,2px)}
+25%{transform:translate(-2px,1px)}
+50%{transform:translate(1px,-2px)}
+75%{transform:translate(-1px,2px)}
+100%{transform:translate(0,0)}
+}
 
-  .btn:hover {
-    transform: scale(1.2);
-    background: #feb47b;
-    color: #fff;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
-  }
+#barContainer{
+width:400px;
+height:30px;
+border:2px solid white;
+margin:auto;
+display:none;
+}
 
-  a {
-    color: yellow;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 1.2rem;
-  }
-  a:hover { color: red; }
+#bar{
+height:100%;
+width:0%;
+background:lightgreen;
+}
 
-  .star {
-    position: absolute;
-    width: 5px;
-    height: 5px;
-    background: white;
-    border-radius: 50%;
-    opacity: 0.8;
-    animation: twinkle 3s infinite ease-in-out;
-  }
-  @keyframes twinkle {
-    0%,100%{opacity:0.2;}
-    50%{opacity:1;}
-  }
 </style>
 </head>
-<body>
 
-<h1>Hello, Ladies And Gentlemen! </h1>
-<h3>i am glad you have visited our website</h3>
+<body id="page">
 
-<button class="btn" onclick="alert('You clicked the mega button! 🎉')">Mega Button</button>
-<a href="https://www.google.com" target="_blank" class="btn">Go to Google 🌐</a>
-<button class="btn" onclick="playMusic()">Play Epic Music 🎵</button>
-<button class="btn" onclick="fireworks()">Launch Fireworks 🎆</button>
+<h1 id="title">Ultimate Fun Website</h1>
 
-<audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+<button id="mega">MEGA BUTTON</button>
+<button id="mystery" class="hidden">❓</button>
+<button id="gift" class="hidden">🎁</button>
+<button id="restart" class="hidden">RESTART</button>
+
+<div id="barContainer">
+<div id="bar"></div>
+</div>
 
 <script>
-  // Floating stars
-  const stars = 100;
-  for(let i=0;i<stars;i++){
-    const star = document.createElement('div');
-    star.classList.add('star');
-    star.style.top = Math.random() * window.innerHeight + 'px';
-    star.style.left = Math.random() * window.innerWidth + 'px';
-    star.style.width = star.style.height = Math.random() * 3 + 2 + 'px';
-    star.style.animationDuration = Math.random() * 3 + 2 + 's';
-    document.body.appendChild(star);
-  }
 
-  // Music function
-  function playMusic() {
-    const audio = document.getElementById('music');
-    audio.play();
-  }
+let mega = document.getElementById("mega")
+let mystery = document.getElementById("mystery")
+let gift = document.getElementById("gift")
+let restart = document.getElementById("restart")
+let page = document.getElementById("page")
+let bar = document.getElementById("bar")
+let barContainer = document.getElementById("barContainer")
 
-  // Fireworks function
-  function fireworks() {
-    for(let i=0;i<50;i++){
-      const fire = document.createElement('div');
-      fire.style.position = 'absolute';
-      fire.style.width = fire.style.height = '10px';
-      fire.style.background = `hsl(${Math.random()*360},100%,50%)`;
-      fire.style.borderRadius = '50%';
-      fire.style.top = Math.random() * window.innerHeight + 'px';
-      fire.style.left = Math.random() * window.innerWidth + 'px';
-      document.body.appendChild(fire);
-      setTimeout(()=>fire.remove(), 1000);
-    }
-  }
+mega.onclick = function(){
+
+page.id="glitch"
+
+setTimeout(()=>{
+page.id="page"
+mega.style.display="none"
+mystery.classList.remove("hidden")
+},1000)
+
+}
+
+mystery.onclick = function(){
+
+mystery.style.display="none"
+page.classList.add("black")
+gift.classList.remove("hidden")
+
+}
+
+gift.onclick = function(){
+
+gift.style.display="none"
+restart.classList.remove("hidden")
+
+}
+
+restart.onclick = function(){
+
+restart.style.display="none"
+barContainer.style.display="block"
+
+let width=0
+let loading=setInterval(function(){
+
+width+=1
+bar.style.width=width+"%"
+
+if(width>=100){
+clearInterval(loading)
+location.reload()
+}
+
+},100)
+
+}
+
 </script>
 
 </body>
-</html> 
+</html>
