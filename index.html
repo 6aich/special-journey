@@ -10,10 +10,22 @@ font-family: Arial;
 text-align:center;
 background:white;
 transition:0.5s;
+overflow:hidden;
 }
 
-h1{
-font-size:60px;
+h1 {
+font-size: 4rem;
+background: linear-gradient(90deg, red, orange, yellow, green, blue, indigo, violet, pink);
+background-size: 400% 400%;
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+animation: rainbow 5s ease infinite;
+}
+
+@keyframes rainbow {
+0% {background-position: 0% 50%;}
+50% {background-position: 100% 50%;}
+100% {background-position: 0% 50%;}
 }
 
 button{
@@ -33,7 +45,7 @@ color:white;
 }
 
 #glitch{
-animation: glitch 0.3s infinite;
+animation: glitch 0.2s infinite;
 }
 
 @keyframes glitch{
@@ -43,6 +55,8 @@ animation: glitch 0.3s infinite;
 75%{transform:translate(-1px,2px)}
 100%{transform:translate(0,0)}
 }
+
+/* loading bar */
 
 #barContainer{
 width:400px;
@@ -56,6 +70,15 @@ display:none;
 height:100%;
 width:0%;
 background:lightgreen;
+}
+
+/* fireworks canvas */
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
 }
 
 </style>
@@ -74,6 +97,10 @@ background:lightgreen;
 <div id="bar"></div>
 </div>
 
+<canvas id="fireworks"></canvas>
+
+<audio id="music" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6caa0f9d1c.mp3?filename=mysterious-background-112275.mp3"></audio>
+
 <script>
 
 let mega = document.getElementById("mega")
@@ -83,6 +110,7 @@ let restart = document.getElementById("restart")
 let page = document.getElementById("page")
 let bar = document.getElementById("bar")
 let barContainer = document.getElementById("barContainer")
+let music = document.getElementById("music")
 
 mega.onclick = function(){
 
@@ -92,6 +120,7 @@ setTimeout(()=>{
 page.id="page"
 mega.style.display="none"
 mystery.classList.remove("hidden")
+music.play()
 },1000)
 
 }
@@ -108,6 +137,7 @@ gift.onclick = function(){
 
 gift.style.display="none"
 restart.classList.remove("hidden")
+startFireworks()
 
 }
 
@@ -117,6 +147,7 @@ restart.style.display="none"
 barContainer.style.display="block"
 
 let width=0
+
 let loading=setInterval(function(){
 
 width+=1
@@ -128,6 +159,61 @@ location.reload()
 }
 
 },100)
+
+}
+
+/* FIREWORKS */
+
+let canvas = document.getElementById("fireworks")
+let ctx = canvas.getContext("2d")
+
+canvas.width = window.innerWidth
+canvas.height = window.innerHeight
+
+let particles = []
+
+function startFireworks(){
+
+setInterval(()=>{
+
+for(let i=0;i<50;i++){
+
+particles.push({
+x:canvas.width/2,
+y:canvas.height/2,
+vx:(Math.random()-0.5)*8,
+vy:(Math.random()-0.5)*8,
+life:100
+})
+
+}
+
+},500)
+
+animate()
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height)
+
+particles.forEach((p,i)=>{
+
+p.x+=p.vx
+p.y+=p.vy
+p.life--
+
+ctx.fillStyle="hsl("+Math.random()*360+",100%,50%)"
+ctx.fillRect(p.x,p.y,4,4)
+
+if(p.life<=0){
+particles.splice(i,1)
+}
+
+})
+
+requestAnimationFrame(animate)
 
 }
 
